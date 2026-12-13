@@ -14,4 +14,15 @@ bookRoute.route('/').get((req, res) => {
   })
 })
 
+// Add a book
+bookRoute.route('/add-book').post((req, res, next) => {
+  Book.create(req.body).then(() => {
+    console.log('Book added successfully');
+    res.status(200);
+  })
+  .catch((error) => {
+    console.error(`Could not save book: ${error}`);
+  })
+});
+
 module.exports = bookRoute;

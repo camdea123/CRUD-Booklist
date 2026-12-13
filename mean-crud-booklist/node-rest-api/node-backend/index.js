@@ -33,7 +33,7 @@ app.use(express.static(path.join(__dirname, 'dist/angular-mean-crud-tutorial')))
 app.use('/api', bookRoute)
  
 // PORT
-const port = process.env.PORT || 8000;
+const port = process.env.PORT || 8001;
  
 app.listen(port, () => {
   console.log('Listening on port ' + port)
@@ -46,7 +46,7 @@ app.use((req, res, next) => {
  
 // Base Route
 app.get('/', (req, res) => {
-  res.send('invaild endpoint');
+  res.send('invalid endpoint');
 });
  
 app.get('*', (req, res) => {

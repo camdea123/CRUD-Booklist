@@ -11,7 +11,7 @@ import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http
 export class CrudService {
  
   // Node/Express API
-  REST_API: string = 'http://localhost:8000/api';
+  REST_API: string = 'http://localhost:8001/api';
  
   // Http Header
   httpHeaders = new HttpHeaders().set('Content-Type', 'application/json');
@@ -21,6 +21,15 @@ export class CrudService {
   // Get all books
   GetBooks() {
     return this.httpClient.get(`${this.REST_API}`);
+  }
+
+  // Add
+  AddBook(data: Book): Observable<any> {
+    let API_URL = `${this.REST_API}/add-book`;
+    return this.httpClient.post(API_URL, data)
+      .pipe(
+        catchError(this.handleError)
+      )
   }
  
   // Error 
